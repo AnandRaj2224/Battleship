@@ -26,8 +26,8 @@ export class Board {
       if(newX > 9 || newY > 9 || this.gameBoard[key]?.ship) {
         return false;
       }
-      return true;
     }
+    return true;
   }
   placeShip(x,y,length,direction = 'horizontal') {
     if(!this.isPlacementValid(x,y,length,direction)) {
@@ -48,7 +48,7 @@ export class Board {
     const key = `${x},${y}`;
     const cell = this.gameBoard[key];
 
-    if(!cell) throw new Error("invaild positon\n");
+    if(!cell) throw new Error("invaild position\n");
 
     if(cell.hit) return;
     cell.hit = true;
@@ -58,7 +58,15 @@ export class Board {
     } else {
       cell.ship.hit();
     }
-
+  }
+  allShipSunk() {
+    const allShips = this.ships;
+    for(let i = 0; i < allShips.length; i++) {
+      if(allShips[i].sunk !== true) {
+        return false;
+      }
+    }
+    return true;
   }
 }
 
