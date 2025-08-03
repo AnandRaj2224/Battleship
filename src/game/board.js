@@ -4,6 +4,7 @@ export class Board {
   constructor() {
     this.gameBoard = {};
     this.ships = [];
+    this.missedAttacks = {};
   }
 
   init() {
@@ -18,8 +19,8 @@ export class Board {
   }
   isPlacementValid(x,y,length,direction) {
     for(let i = 0; i < length; i++) {
-      const newX = direction === 'horizontal' ? x + 1 : y;
-      const newY = direction === 'vertical' ? y + 1 : x;
+      const newX = direction === 'horizontal' ? x + i : y;
+      const newY = direction === 'vertical' ? y + i : x;
       const key = `${newX},${newY}`;
 
       if(newX > 9 || newY > 9 || this.gameBoard[key]?.ship) {
@@ -42,6 +43,22 @@ export class Board {
       this.gameBoard[key].ship = ship;
     }
     return ship;
+  }
+  receiveAttack(x,y) {
+    const key = `${x},${y}`;
+    const cell = this.gameBoard[key];
+
+    if(!cell) throw new Error("invaild positon\n");
+
+    if(cell.hit) return;
+    cell.hit = true;
+
+    if(!cell.ship) {
+      this.missedAttacks[key]= true;
+    } else {
+      cell.ship.hit();
+    }
+
   }
 }
 
