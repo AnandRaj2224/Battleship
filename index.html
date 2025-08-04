@@ -7,11 +7,28 @@
     <link rel="stylesheet" href="src/style.css">
     <title>BattleShip</title>
   </head>
-  <body>
-    <div class="boards">
-      <div id="player1-board"></div>
-      <div id="player2-board"></div>
-    </div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<body>
+  <div id="game-container">
+  <header>
+    <h1>Battleship</h1>
+  </header>
+
+  <main>
+    <section id="instructions">
+      <p>Place your ships by clicking on your board. Toggle orientation using the button.</p>
+      <p>Once all ships are placed, click on the computer's board to attack.</p>
+    </section>
+
+    <section id="game-container">
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by <a href="https://github.com/AnandRaj2224">Anand Raj</a> - Enjoy the Game!</p>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+  </div>
+</body>
 </html>

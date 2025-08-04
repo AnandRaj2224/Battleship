@@ -63,6 +63,7 @@ function updateUI() {
 }
 
 function placeComputerShips() {
+  // You can randomize this later if you want
   computerBoard.placeShip(1, 1, 5, "vertical");
   computerBoard.placeShip(3, 5, 4, "horizontal");
   computerBoard.placeShip(6, 2, 3, "vertical");

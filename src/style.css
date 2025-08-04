@@ -1,34 +1,171 @@
-.game-container {
-  display: grid;
-  grid-template-columns: repeat(10, 30px);
-  grid-template-rows: repeat(10, 30px);
-  gap: 2px;
-}
-.cell {
-  width: 30px;
-  height: 30px;
-  background-color: lightblue;
-  border: 1px solid #aaa;
-  box-sizing: border-box;
-}
+/* Container for each game board with label */
 .board-wrapper {
   display: inline-block;
   margin: 20px;
   text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
 }
 
+/* Label above each board */
 .label {
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-.ship {
-  background-color: #555; /* dark gray for ships */
-}
-.cell.hit {
-  background-color: red;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #222;
 }
 
+/* Grid container for 10x10 cells */
+.game-container {
+  display: grid;
+  grid-template-columns: repeat(10, 32px);
+  grid-template-rows: repeat(10, 32px);
+  gap: 3px;
+  background-color: #0077b6; /* subtle navy blue background for the grid */
+  padding: 5px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 119, 182, 0.5);
+}
+
+/* Individual cell */
+.cell {
+  width: 32px;
+  height: 32px;
+  background-color: #90e0ef; /* soft light blue */
+  border-radius: 4px;
+  border: 1.5px solid #0077b6;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect on cells */
+.cell:hover {
+  background-color: #00b4d8;
+  box-shadow: 0 0 8px #00b4d8;
+}
+
+/* Ship cells */
+.ship {
+  background-color: #023e8a; /* dark blue */
+  border-color: #0077b6;
+  box-shadow: inset 0 0 5px #03045e;
+  cursor: default; /* no pointer cursor on ships */
+}
+
+/* Cells that are hit */
+.cell.hit {
+  background-color: #e63946; /* bright red */
+  border-color: #9b2226;
+  box-shadow: inset 0 0 6px #6a040f;
+  cursor: default;
+}
+
+/* Cells that are misses */
 .cell.miss {
-  background-color: white;
-  opacity: 0.5;
+  background-color: #caf0f8; /* very light blue */
+  opacity: 0.7;
+  border-color: #0077b6;
+  cursor: default;
+}
+
+/* Disable pointer cursor when not clickable */
+.cell.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Info and orientation controls container */
+#placement-info {
+  margin: 10px 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #03045e;
+  user-select: none;
+}
+
+/* Orientation toggle button */
+button {
+  margin: 10px 20px;
+  padding: 8px 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  background-color: #0077b6;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 119, 182, 0.3);
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0096c7;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #00b4d8;
+}
+
+/* Responsive: stack boards on smaller screens */
+@media (max-width: 700px) {
+  .board-wrapper {
+    display: block;
+    margin: 10px auto;
+  }
+
+  .game-container {
+    grid-template-columns: repeat(10, 28px);
+    grid-template-rows: repeat(10, 28px);
+  }
+
+  .cell {
+    width: 28px;
+    height: 28px;
+  }
+}
+/* Container for the whole game section */
+#game-container {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #caf0f8;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 119, 182, 0.3);
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main heading */
+h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #03045e;
+  margin-bottom: 10px;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Subheading or instructions */
+h2, p {
+  font-weight: 600;
+  color: #0077b6;
+  font-size: 1.2rem;
+  margin: 8px 0 18px;
+  line-height: 1.4;
+}
+
+/* Center all text inside info and button sections */
+#placement-info, button {
+  text-align: center;
+}
+
+/* Optional smaller notes or tips */
+.note {
+  font-size: 0.9rem;
+  color: #03045e;
+  opacity: 0.7;
+  margin-top: 15px;
+  font-style: italic;
 }
