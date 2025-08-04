@@ -1,6 +1,6 @@
 import { Board } from "./board";
 
-class Player {
+export class Player {
   constructor(typeOfPlayer) {
     this.gameBoard = new Board();
     this.typeOfPlayer = typeOfPlayer;
@@ -10,14 +10,14 @@ class Player {
   }
 
   randomAttack(opponent) {
-    let x = Math.floor(Math.random() * 10);
-    let y = Math.floor(Math.random() * 10);
-    const key = `${x},${y}`;
+    const availableCells = Object.entries(opponent.gameBoard.gameBoard)
+      .filter(([key, cell]) => !cell.hit)
+      .map(([key]) => key);
 
-    while (opponent.gameBoard.gameBoard[key]?.hit) {
-      x = Math.floor(Math.random() * 10);
-      y = Math.floor(Math.random() * 10);
-    }
+    if (availableCells.length === 0) return; // No moves left
+
+    const randomIndex = Math.floor(Math.random() * availableCells.length);
+    const [x, y] = availableCells[randomIndex].split(",").map(Number);
 
     opponent.gameBoard.receiveAttack(x, y);
   }

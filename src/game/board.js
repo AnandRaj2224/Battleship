@@ -17,18 +17,24 @@ export class Board {
     }
     return this.gameBoard;
   }
-  isPlacementValid(x,y,length,direction) {
-    for(let i = 0; i < length; i++) {
-      const newX = direction === 'horizontal' ? x + i : y;
-      const newY = direction === 'vertical' ? y + i : x;
-      const key = `${newX},${newY}`;
+isPlacementValid(x, y, length, direction) {
+  for(let i = 0; i < length; i++) {
+    const newX = direction === 'horizontal' ? x + i : x;
+    const newY = direction === 'vertical' ? y + i : y;
+    const key = `${newX},${newY}`;
+    console.log(`Checking position: ${key}`);
 
-      if(newX > 9 || newY > 9 || this.gameBoard[key]?.ship) {
-        return false;
-      }
+    if(newX > 9 || newY > 9) {
+      console.log(`Out of bounds at: ${key}`);
+      return false;
     }
-    return true;
+    if(this.gameBoard[key]?.ship) {
+      console.log(`Overlap at: ${key}`);
+      return false;
+    }
   }
+  return true;
+}
   placeShip(x,y,length,direction = 'horizontal') {
     if(!this.isPlacementValid(x,y,length,direction)) {
       throw new Error("Invalid Ship Positon\n");
@@ -70,12 +76,3 @@ export class Board {
   }
 }
 
-
-const game = new Board();
-game.init();
-
-game.placeShip(0, 0, 4, 'horizontal'); // Valid
-game.placeShip(2, 3, 3, 'vertical');   // Valid
-
-console.log(game.ships.length); // 2
-console.log(game.gameBoard["0,0"]);   // { ship: [Ship object], hit: false }
